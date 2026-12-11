@@ -405,6 +405,9 @@ jobs:
         uses: KyleMayes/install-llvm-action@v2
         with:
           version: ${{ env.LLVM_VERSION }}
+      - name: Ensure unzip is available for flutter-action
+        run: |
+          choco install unzip -y --no-progress
 
       - name: Install flutter
         uses: subosito/flutter-action@v2 #https://github.com/subosito/flutter-action/issues/277
